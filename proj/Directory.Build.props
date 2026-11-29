@@ -8,7 +8,7 @@
 	<ItemGroup>
 		<!-- <ProjectReference Include="../../../CsCore/proj/Tsinswreng.CsCore/Tsinswreng.CsCore.csproj" /> -->
 		<!-- <ProjectReference Include="../../../CsCfg/proj/Tsinswreng.CsCfg/Tsinswreng.CsCfg.csproj" /> -->
-		<PackageReference Include="Tsinswreng.CsCore" Version="0.0.1-alpha" />
+		<ProjectReference Include="../../../CsCore/proj/Tsinswreng.CsCore/Tsinswreng.CsCore.csproj" />
 		<!-- <PackageReference Include="Tsinswreng.CsErr" Version="0.0.1-alpha" /> -->
 		<ProjectReference Include="../../../CsKeyNode/proj/Tsinswreng.CsKeyNode/Tsinswreng.CsKeyNode.csproj" />
 		<Compile Include="../TypeAlias.cs" />

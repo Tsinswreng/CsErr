@@ -9,7 +9,7 @@
 
 	<ItemGroup>
 		<!-- 測試框架: 自研的樹型測試框架 -->
-		<PackageReference Include="Tsinswreng.CsTreeTest" Version="0.1.1-alpha" />
+		<ProjectReference Include="../../../CsTreeTest/proj/Tsinswreng.CsTreeTest/Tsinswreng.CsTreeTest.csproj" />
 		<!-- 被測的兩個庫 -->
 		<ProjectReference Include="../Tsinswreng.CsErr/Tsinswreng.CsErr.csproj" />
 		<ProjectReference Include="../Tsinswreng.CsErr.Results/Tsinswreng.CsErr.Results.csproj" />
