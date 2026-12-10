@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<!-- 各具名腳本的 Main(Ctx, Ct) 由 Program dispatcher 呼叫；只有 Program.Main 是 CLR entry point。 -->
+		<NoWarn>$(NoWarn);CS0028</NoWarn>
+		<!-- 腳本只是開發期工具, 不發佈, 故不必自身 AOT。 -->
+		<PublishAot>false</PublishAot>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- 與 TswgCsTpl_Lib／CsSql 的 Scripts 一致: 走本地源, 不用 NuGet 版。 -->
+		<ProjectReference Include="../../../CsSh/proj/Tsinswreng.CsSh/Tsinswreng.CsSh.csproj" />
+	</ItemGroup>
+
+</Project>
