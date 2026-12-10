@@ -3,36 +3,23 @@ using Tsinswreng.CsTreeTest;
 
 namespace CsErr.Test.Domains.TypedErrs;
 
-// 只測 TypedErr.PathSep。
+[Doc($$"""
+本文件只測 `{{nameof(TypedErr.PathSep)}}` 這一個被測函數，且只有聲明；
+實現見 `TestPathSep.Impl.cs`。
+""")]
 public partial class TestTypedErr{
-	public void RegisterPathSep(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestTypedErr),
-			[typeof(TypedErr)],
-			[nameof(TypedErr.PathSep)],
-			"PathSep:"
-		);
-		var R = register.Register;
-		var T = Assert.IsTrue;
+	[Doc("""
+	把本分片的用例掛到測試類的節點上。
+	""")]
+	public partial void RegisterPathSep();
 
-		R("分隔符取自型別", async (o)=>{
-			var K = ErrNode.Mk(null, ["A"]);
-			var E = TypedErr.Mk(K);
-			T(E.PathSep == K.PathSep);
-			T(E.PathSep == "/");
-			return NIL;
-		});
+	[Doc("""
+	分隔符取自型別。
+	""")]
+	public partial Task<nil> TypedErr_PathSep_分隔符取自型別(obj? O);
 
-		R("型別的自訂分隔符會被帶出", async (o)=>{
-			// 路徑相關成員是 init-only, 只能在建立時指定
-			var K = new ErrNode{
-				RelaPathSegs = ["A", "B"]
-				,PathSep = "."
-			};
-			var E = TypedErr.Mk(K);
-			T(E.PathSep == ".");
-			T(E.Key == "A.B");
-			return NIL;
-		});
-	}
+	[Doc("""
+	型別的自訂分隔符會被帶出。
+	""")]
+	public partial Task<nil> TypedErr_PathSep_型別的自訂分隔符會被帶出(obj? O);
 }

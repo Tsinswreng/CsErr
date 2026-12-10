@@ -4,41 +4,28 @@ using Tsinswreng.CsTreeTest;
 
 namespace CsErr.Test.Domains.Answers;
 
-// 只測 Answer<T> 的預設值。
+[Doc($$"""
+本文件只測 `{{nameof(Answer<int>)}}` 的預設值，且只有聲明；
+實現見 `TestDefaults.Impl.cs`。
+""")]
 public partial class TestAnswer{
-	public void RegisterDefaults(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestAnswer),
-			[typeof(Answer<int>)],
-			[
-				nameof(Answer<int>.Ok)
-				,nameof(Answer<int>.Data)
-				,nameof(Answer<int>.Errors)
-			],
-			"Defaults:"
-		);
-		var R = register.Register;
-		var T = Assert.IsTrue;
+	[Doc("""
+	把本分片的用例掛到測試類的節點上。
+	""")]
+	public partial void RegisterDefaults();
 
-		R("新建時未成功", async (o)=>{
-			IAnswer<int> A = new Answer<int>();
-			// 默認未成功: 調用方不檢查就會漏掉錯誤, 這是刻意的取捨
-			T(!A.Ok);
-			return NIL;
-		});
+	[Doc("""
+	新建時未成功。
+	""")]
+	public partial Task<nil> Answer_新建時未成功(obj? O);
 
-		R("新建時資料為預設值", async (o)=>{
-			IAnswer<int> A = new Answer<int>();
-			T(A.Data == 0);
-			return NIL;
-		});
+	[Doc("""
+	新建時資料為型別預設值。
+	""")]
+	public partial Task<nil> Answer_新建時資料為預設值(obj? O);
 
-		R("新建時錯誤列表為空集而非空引用", async (o)=>{
-			IAnswer<int> A = new Answer<int>();
-			var Errs = A.Errors;
-			T(Errs is not null);
-			T(Errs!.Count == 0);
-			return NIL;
-		});
-	}
+	[Doc("""
+	新建時錯誤列表為空集而非空引用。
+	""")]
+	public partial Task<nil> Answer_新建時錯誤列表為空集而非空引用(obj? O);
 }

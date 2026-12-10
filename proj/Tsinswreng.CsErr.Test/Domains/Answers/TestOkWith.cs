@@ -4,33 +4,23 @@ using Tsinswreng.CsTreeTest;
 
 namespace CsErr.Test.Domains.Answers;
 
-// 只測 IAnswerExtn.OkWith。
+[Doc($$"""
+本文件只測 `{{nameof(IAnswerExtn.OkWith)}}` 這一個被測函數，且只有聲明；
+實現見 `TestOkWith.Impl.cs`。
+""")]
 public partial class TestIAnswerExtn{
-	public void RegisterOkWith(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestIAnswerExtn),
-			[typeof(IAnswerExtn)],
-			[nameof(IAnswerExtn.OkWith)],
-			"OkWith:"
-		);
-		var R = register.Register;
-		var T = Assert.IsTrue;
+	[Doc("""
+	把本分片的用例掛到測試類的節點上。
+	""")]
+	public partial void RegisterOkWith();
 
-		R("設資料並置為成功", async (o)=>{
-			IAnswer<int> A = new Answer<int>();
-			var Back = A.OkWith(42);
-			T(A.Ok);
-			T(A.Data == 42);
-			T(ReferenceEquals(Back, A));
-			return NIL;
-		});
+	[Doc("""
+	設資料並置為成功。
+	""")]
+	public partial Task<nil> OkWith_設資料並置為成功(obj? O);
 
-		R("不帶資料時用型別預設值", async (o)=>{
-			IAnswer<int> A = new Answer<int>();
-			A.OkWith();
-			T(A.Ok);
-			T(A.Data == 0);
-			return NIL;
-		});
-	}
+	[Doc("""
+	不帶資料時用型別預設值。
+	""")]
+	public partial Task<nil> OkWith_不帶資料時用型別預設值(obj? O);
 }

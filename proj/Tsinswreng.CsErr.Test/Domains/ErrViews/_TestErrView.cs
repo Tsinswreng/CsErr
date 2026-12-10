@@ -3,16 +3,16 @@ using Tsinswreng.CsTreeTest;
 
 namespace CsErr.Test.Domains.ErrViews;
 
-// 本類的被測類是 Tsinswreng.CsErr.ErrView。
-public partial class TestErrView : ITester{
-	public TestErrView(){
-	}
-
-	public ITestNode RegisterTestsInto(ITestNode? Node){
-		Node ??= new TestNode();
-		Node.Ordered = true;
-		Node.IsParallelRecursive = false;
-		RegisterAsOrToErrView(Node);
-		return Node;
+[Doc($$"""
+`{{nameof(ErrView)}}` 的測試類主檔：只串起各分片，本檔不寫用例。
+""")]
+public partial class TestErrView : Tester{
+	[Doc("""
+	掛上各分片。
+	""")]
+	public override void Init(){
+		// 純數據、無副作用；依序只為失敗路徑讀起來更順。
+		TestNode.Ordered = true;
+		RegisterAsOrToErrView();
 	}
 }

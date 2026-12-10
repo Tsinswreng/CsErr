@@ -3,70 +3,48 @@ using Tsinswreng.CsTreeTest;
 
 namespace CsErr.Test.Domains.ErrNodes;
 
-// 只測 ErrNode.Mk。
+[Doc($$"""
+本文件只測 `{{nameof(ErrNode.Mk)}}` 這一個被測函數，且只有聲明；
+實現見 `TestMk.Impl.cs`。
+""")]
 public partial class TestErrNode{
-	public void RegisterMk(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestErrNode),
-			[typeof(ErrNode)],
-			[nameof(ErrNode.Mk)],
-			"Mk:"
-		);
-		var R = register.Register;
-		var T = Assert.IsTrue;
+	[Doc("""
+	把本分片的用例掛到測試類的節點上。
+	""")]
+	public partial void RegisterMk();
 
-		R("無父節點時全路徑即自身段", async (o)=>{
-			var A = ErrNode.Mk(null, ["User"]);
-			T(A.ToString() == "User");
-			T(A.Parent is null);
-			return NIL;
-		});
+	[Doc("""
+	無父節點時，全路徑即自身那一段。
+	""")]
+	public partial Task<nil> Mk_無父節點時全路徑即自身段(obj? O);
 
-		R("有父節點時全路徑父先子後", async (o)=>{
-			var Root = ErrNode.Mk(null, ["User"]);
-			var Leaf = ErrNode.Mk(Root, ["PasswordNotMatch"]);
-			T(Leaf.ToString() == "User/PasswordNotMatch");
-			T(ReferenceEquals(Leaf.Parent, Root));
-			return NIL;
-		});
+	[Doc("""
+	有父節點時，全路徑父先子後，且父引用指向傳入的節點。
+	""")]
+	public partial Task<nil> Mk_有父節點時全路徑父先子後(obj? O);
 
-		R("多段相對路徑按序展開", async (o)=>{
-			var N = ErrNode.Mk(null, ["A", "B", "C"]);
-			T(N.ToString() == "A/B/C");
-			return NIL;
-		});
+	[Doc("""
+	一次傳多段相對路徑時，按傳入次序展開。
+	""")]
+	public partial Task<nil> Mk_多段相對路徑按序展開(obj? O);
 
-		R("不傳標籤時標籤集為空", async (o)=>{
-			var N = ErrNode.Mk(null, ["A"]);
-			// 標籤集不應為空引用, 否則使用方處處要判空
-			T(N.Tags is not null);
-			T(N.Tags!.Count == 0);
-			return NIL;
-		});
+	[Doc("""
+	不傳標籤時，標籤集為空集而非空引用。
+	""")]
+	public partial Task<nil> Mk_不傳標籤時標籤集為空(obj? O);
 
-		R("傳入標籤時標籤集含之", async (o)=>{
-			var N = ErrNode.Mk(null, ["A"], ["Public", "BizErr"]);
-			T(N.Tags!.Count == 2);
-			T(N.Tags.Contains("Public"));
-			T(N.Tags.Contains("BizErr"));
-			return NIL;
-		});
+	[Doc("""
+	傳入標籤時，標籤集包含之。
+	""")]
+	public partial Task<nil> Mk_傳入標籤時標籤集含之(obj? O);
 
-		R("標籤集不與傳入列表共用", async (o)=>{
-			var Tags = new List<str>{"Public"};
-			var N = ErrNode.Mk(null, ["A"], Tags);
-			// 建立之後再改調用方的列表, 不應影響節點自己的標籤集
-			Tags.Add("LateAdded");
-			T(N.Tags!.Count == 1);
-			T(!N.Tags.Contains("LateAdded"));
-			return NIL;
-		});
+	[Doc("""
+	標籤集是複本，建立後再改調用方的列表不影響節點。
+	""")]
+	public partial Task<nil> Mk_標籤集不與傳入列表共用(obj? O);
 
-		R("路徑分隔符預設為斜槓", async (o)=>{
-			var N = ErrNode.Mk(null, ["A"]);
-			T(N.PathSep == ErrNode.DfltPathSep);
-			T(ErrNode.DfltPathSep == "/");
-			return NIL;
-		});
-	}
+	[Doc("""
+	路徑分隔符預設為 `/`。
+	""")]
+	public partial Task<nil> Mk_路徑分隔符預設為斜槓(obj? O);
 }

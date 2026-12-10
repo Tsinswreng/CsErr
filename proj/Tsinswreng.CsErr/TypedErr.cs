@@ -22,7 +22,7 @@ public partial class TypedErr
 	public IErrNode Type{get;set;} = null!;
 	
 	[Impl(typeof(ITypedErr))]
-	public IList<obj?>? DebugArgs { get; set; } = new List<obj?>();
+	public IList<obj?>? DebugInfo { get; set; } = new List<obj?>();
 	
 	#endregion Impl-ITypedErr
 	
@@ -46,6 +46,10 @@ public partial class TypedErr
 	public ISet<str>? Tags{
 		get => new HashSet<str>(Type?.Tags??new HashSet<str>());
 	}
+	
+	/// 默認 null = 不傳。只有作者顯式設置時纔會隨視圖過線, 故用可寫屬性而非預設空列表。
+	[Impl(typeof(ITypedErrView))]
+	public IList<str>? Details { get; set; }
 	
 	#endregion Impl-ITypedErrView
 	
@@ -74,6 +78,9 @@ public partial class TypedErr
 		var R = new TypedErr();
 		R.Type = errNode;
 		R.Args = View.Args;
+		// 複製一份而非共用: 視圖可能來自外部反序列化, 之後仍被持有,
+		// 共用列表會讓改視圖連帶改到這條錯誤。
+		R.Details = View.Details is null ? null : new List<str>(View.Details);
 		return R;
 	}
 	[Doc($@"

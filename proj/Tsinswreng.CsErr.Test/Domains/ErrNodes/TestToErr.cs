@@ -3,41 +3,28 @@ using Tsinswreng.CsTreeTest;
 
 namespace CsErr.Test.Domains.ErrNodes;
 
-// 只測 ErrNodeExtn.ToErr。
+[Doc($$"""
+本文件只測 `{{nameof(ErrNodeExtn.ToErr)}}` 這一個被測函數，且只有聲明；
+實現見 `TestToErr.Impl.cs`。
+""")]
 public partial class TestErrNodeExtn{
-	public void RegisterToErr(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestErrNodeExtn),
-			[typeof(ErrNodeExtn)],
-			[nameof(ErrNodeExtn.ToErr)],
-			"ToErr:"
-		);
-		var R = register.Register;
-		var T = Assert.IsTrue;
+	[Doc("""
+	把本分片的用例掛到測試類的節點上。
+	""")]
+	public partial void RegisterToErr();
 
-		R("不帶參數時參數列表為空", async (o)=>{
-			var K = ErrNode.Mk(null, ["A"]);
-			var E = K.ToErr();
-			T(E.Args is not null);
-			T(E.Args!.Count == 0);
-			return NIL;
-		});
+	[Doc("""
+	不帶參數時，返值的參數列表為空集。
+	""")]
+	public partial Task<nil> ToErr_不帶參數時參數列表為空(obj? O);
 
-		R("型別即該錯誤鍵本身", async (o)=>{
-			var K = ErrNode.Mk(null, ["A"]);
-			var E = K.ToErr();
-			// 是同一個引用, 不是複製品
-			T(ReferenceEquals(E.Type, K));
-			return NIL;
-		});
+	[Doc("""
+	返值的型別就是該錯誤鍵本身，不是複製品。
+	""")]
+	public partial Task<nil> ToErr_型別即該錯誤鍵本身(obj? O);
 
-		R("帶參數時依序保留", async (o)=>{
-			var K = ErrNode.Mk(null, ["Word", "__NotBelongToLang__"]);
-			var E = K.ToErr("ことば", "zh-CN");
-			T(E.Args!.Count == 2);
-			T((str?)E.Args[0] == "ことば");
-			T((str?)E.Args[1] == "zh-CN");
-			return NIL;
-		});
-	}
+	[Doc("""
+	帶參數時，參數按傳入次序保留。
+	""")]
+	public partial Task<nil> ToErr_帶參數時依序保留(obj? O);
 }

@@ -3,68 +3,41 @@ using Tsinswreng.CsTreeTest;
 
 namespace CsErr.Test.Domains.TypedErrs;
 
-// 只測 TypedErr.FromView。
-// 不測「視圖的 PathSep 為空引用」這一情形: 那時實作用的是按空白字符拆,
-// 與下一行補的預設分隔符不一致, 是否算缺陷尚未定案, 故不寫成用例。
+[Doc($$"""
+本文件只測 `{{nameof(TypedErr.FromView)}}` 這一個被測函數，且只有聲明；
+實現見 `TestFromView.Impl.cs`。
+
+不測「視圖的 `PathSep` 為空引用」這一情形：那時實作用的是按空白字符拆，
+與下一行補的預設分隔符不一致，是否算缺陷尚未定案，故不寫成用例。
+""")]
 public partial class TestTypedErr{
-	public void RegisterFromView(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestTypedErr),
-			[typeof(TypedErr)],
-			[nameof(TypedErr.FromView)],
-			"FromView:"
-		);
-		var R = register.Register;
-		var T = Assert.IsTrue;
+	[Doc("""
+	把本分片的用例掛到測試類的節點上。
+	""")]
+	public partial void RegisterFromView();
 
-		R("鍵按分隔符拆段且往返不變", async (o)=>{
-			var V = new TypedErrView{Key = "User/PasswordNotMatch", PathSep = "/"};
-			var E = TypedErr.FromView(V);
-			T(E.Key == "User/PasswordNotMatch");
-			T(E.Type.RelaPathSegs.Count == 2);
-			T(E.Type.RelaPathSegs[0] == "User");
-			T(E.Type.RelaPathSegs[1] == "PasswordNotMatch");
-			return NIL;
-		});
+	[Doc("""
+	鍵按分隔符拆段，且往返不變。
+	""")]
+	public partial Task<nil> TypedErr_FromView_鍵按分隔符拆段且往返不變(obj? O);
 
-		R("自訂分隔符被保留", async (o)=>{
-			var V = new TypedErrView{Key = "A.B.C", PathSep = "."};
-			var E = TypedErr.FromView(V);
-			T(E.PathSep == ".");
-			T(E.Key == "A.B.C");
-			return NIL;
-		});
+	[Doc("""
+	自訂分隔符被保留。
+	""")]
+	public partial Task<nil> TypedErr_FromView_自訂分隔符被保留(obj? O);
 
-		R("參數保留", async (o)=>{
-			var V = new TypedErrView{
-				Key = "A"
-				,Args = new List<obj?>{"p0", 1}
-			};
-			var E = TypedErr.FromView(V);
-			T(E.Args!.Count == 2);
-			T((str?)E.Args[0] == "p0");
-			T((int?)E.Args[1] == 1);
-			return NIL;
-		});
+	[Doc("""
+	參數保留。
+	""")]
+	public partial Task<nil> TypedErr_FromView_參數保留(obj? O);
 
-		R("標籤被帶過去", async (o)=>{
-			var V = new TypedErrView{
-				Key = "A"
-				,Tags = new HashSet<str>{"Public"}
-			};
-			var E = TypedErr.FromView(V);
-			T(E.Tags!.Contains("Public"));
-			return NIL;
-		});
+	[Doc("""
+	標籤被帶過去。
+	""")]
+	public partial Task<nil> TypedErr_FromView_標籤被帶過去(obj? O);
 
-		R("視圖無標籤時標籤集為空而非空引用", async (o)=>{
-			// 由外部反序列化來的視圖可能不帶標籤
-			var V = new TypedErrView{Key = "A"};
-			V.Tags = null!;
-			var E = TypedErr.FromView(V);
-			T(E.Tags is not null);
-			T(E.Tags!.Count == 0);
-			return NIL;
-		});
-	}
+	[Doc("""
+	視圖無標籤時，返值的標籤集為空集而非空引用。
+	""")]
+	public partial Task<nil> TypedErr_FromView_視圖無標籤時標籤集為空而非空引用(obj? O);
 }

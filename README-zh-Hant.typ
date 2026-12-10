@@ -155,11 +155,15 @@
 		```
 	]
 
-	#H[調試參數][
+	#H[調試資訊與技術詳情][
 		```cs
-		// DebugArgs 不會傳給前端，僅用於服務端日誌
+		// DebugInfo 不會傳給前端，僅用於服務端日誌
 		var err = Errors.DbError.ToErr("connection timeout")
-			.AddDebugArgs("server=db.example.com", "port=5432");
+			.AddDebugInfo("server=db.example.com", "port=5432");
+
+		// Details 會隨視圖傳給前端，默認不設置即不傳
+		// 只放作者認可示人的技術說明；業務文案仍走「鍵＋參數」
+		throw KeysErr.Web.NetErr.ToErr().AddDetails(Ex.ToString());
 		```
 	]
 ]

@@ -4,16 +4,16 @@ using Tsinswreng.CsTreeTest;
 
 namespace CsErr.Test.Domains.WebAnss;
 
-// 本類的被測類是 Tsinswreng.CsErr.Results.WebAnsExtn。
-public partial class TestWebAnsExtn : ITester{
-	public TestWebAnsExtn(){
-	}
-
-	public ITestNode RegisterTestsInto(ITestNode? Node){
-		Node ??= new TestNode();
-		Node.Ordered = true;
-		Node.IsParallelRecursive = false;
-		RegisterDataOrThrow(Node);
-		return Node;
+[Doc($$"""
+`{{nameof(WebAnsExtn)}}` 的測試類主檔：只串起各分片，本檔不寫用例。
+""")]
+public partial class TestWebAnsExtn : Tester{
+	[Doc("""
+	掛上各分片。
+	""")]
+	public override void Init(){
+		// 純數據、無副作用；依序只為失敗路徑讀起來更順。
+		TestNode.Ordered = true;
+		RegisterDataOrThrow();
 	}
 }

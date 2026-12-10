@@ -3,67 +3,48 @@ using Tsinswreng.CsTreeTest;
 
 namespace CsErr.Test.Domains.ErrViews;
 
-// 只測 ErrView.AsOrToErrView。
+[Doc($$"""
+本文件只測 `{{nameof(ErrView.AsOrToErrView)}}` 這一個被測函數，且只有聲明；
+實現見 `TestAsOrToErrView.Impl.cs`。
+""")]
 public partial class TestErrView{
-	public void RegisterAsOrToErrView(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestErrView),
-			[typeof(ErrView)],
-			[nameof(ErrView.AsOrToErrView)],
-			"AsOrToErrView:"
-		);
-		var R = register.Register;
-		var T = Assert.IsTrue;
+	[Doc("""
+	把本分片的用例掛到測試類的節點上。
+	""")]
+	public partial void RegisterAsOrToErrView();
 
-		R("本來就是視圖的原樣返回", async (o)=>{
-			var V = new TypedErrView{Key = "A/B"};
-			// 同一個引用, 不再造一個
-			T(ReferenceEquals(ErrView.AsOrToErrView(V), V));
-			return NIL;
-		});
+	[Doc("""
+	本來就是視圖的，原樣返回同一個引用。
+	""")]
+	public partial Task<nil> AsOrToErrView_本來就是視圖的原樣返回(obj? O);
 
-		R("錯誤鍵之全路徑成為視圖之鍵", async (o)=>{
-			var Root = ErrNode.Mk(null, ["User"]);
-			var K = ErrNode.Mk(Root, ["PasswordNotMatch"]);
-			var V = ErrView.AsOrToErrView(K);
-			T(V is not null);
-			T(V!.Key == "User/PasswordNotMatch");
-			return NIL;
-		});
+	[Doc("""
+	錯誤鍵的全路徑成為視圖之鍵。
+	""")]
+	public partial Task<nil> AsOrToErrView_錯誤鍵之全路徑成為視圖之鍵(obj? O);
 
-		R("錯誤鍵之標籤被複製", async (o)=>{
-			var K = ErrNode.Mk(null, ["A"], ["Public"]);
-			var V = ErrView.AsOrToErrView(K)!;
-			T(V.Tags!.Contains("Public"));
-			// 改視圖不應連帶改到那些靜態錯誤鍵
-			V.Tags.Add("OnlyInView");
-			T(!K.Tags!.Contains("OnlyInView"));
-			return NIL;
-		});
+	[Doc("""
+	錯誤鍵的標籤被複製到視圖，改視圖不連帶改到錯誤鍵。
+	""")]
+	public partial Task<nil> AsOrToErrView_錯誤鍵之標籤被複製(obj? O);
 
-		R("錯誤鍵無標籤時視圖之標籤為空集", async (o)=>{
-			var K = ErrNode.Mk(null, ["A"]);
-			K.Tags = null;
-			var V = ErrView.AsOrToErrView(K)!;
-			var Tags = V.Tags;
-			T(Tags is not null);
-			T(Tags!.Count == 0);
-			return NIL;
-		});
+	[Doc("""
+	錯誤鍵無標籤時，視圖的標籤集為空集而非空引用。
+	""")]
+	public partial Task<nil> AsOrToErrView_錯誤鍵無標籤時視圖之標籤為空集(obj? O);
 
-		R("字串不可適配", async (o)=>{
-			T(ErrView.AsOrToErrView("數據庫連線失敗") is null);
-			return NIL;
-		});
+	[Doc("""
+	裸字串不可適配成視圖。
+	""")]
+	public partial Task<nil> AsOrToErrView_字串不可適配(obj? O);
 
-		R("裸異常不可適配", async (o)=>{
-			T(ErrView.AsOrToErrView(new Exception("爆了")) is null);
-			return NIL;
-		});
+	[Doc("""
+	裸異常不可適配成視圖。
+	""")]
+	public partial Task<nil> AsOrToErrView_裸異常不可適配(obj? O);
 
-		R("空值不可適配", async (o)=>{
-			T(ErrView.AsOrToErrView(null) is null);
-			return NIL;
-		});
-	}
+	[Doc("""
+	空值不可適配成視圖。
+	""")]
+	public partial Task<nil> AsOrToErrView_空值不可適配(obj? O);
 }

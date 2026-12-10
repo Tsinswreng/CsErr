@@ -30,7 +30,7 @@ public class Sample{
 		TypedErr e1 = ItemsErr.Common.ArgErr.ToErr();
 		//帶參數轉 AppErr示例
 		throw ItemsErr.Word.__And__IsNotSameUserWord.ToErr("Word1", "Word2")
-		.AddDebugArgs("AddDebugArgs 可選、可加任意多個 任意object")
+		.AddDebugInfo("AddDebugInfo 可選、可加任意多個 任意object")
 		;
 	}
 }

@@ -4,18 +4,18 @@ using Tsinswreng.CsTreeTest;
 
 namespace CsErr.Test.Domains.Answers;
 
-// 本類的被測類是 Tsinswreng.CsErr.Results.IAnswerExtn。
-public partial class TestIAnswerExtn : ITester{
-	public TestIAnswerExtn(){
-	}
-
-	public ITestNode RegisterTestsInto(ITestNode? Node){
-		Node ??= new TestNode();
-		Node.Ordered = true;
-		Node.IsParallelRecursive = false;
-		RegisterOkWith(Node);
-		RegisterErrsToStrs(Node);
-		RegisterDataOrThrow(Node);
-		return Node;
+[Doc($$"""
+`{{nameof(IAnswerExtn)}}` 的測試類主檔：只串起各分片，本檔不寫用例。
+""")]
+public partial class TestIAnswerExtn : Tester{
+	[Doc("""
+	掛上各分片。
+	""")]
+	public override void Init(){
+		// 純數據、無副作用；依序只為失敗路徑讀起來更順。
+		TestNode.Ordered = true;
+		RegisterOkWith();
+		RegisterErrsToStrs();
+		RegisterDataOrThrow();
 	}
 }

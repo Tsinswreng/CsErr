@@ -3,40 +3,23 @@ using Tsinswreng.CsTreeTest;
 
 namespace CsErr.Test.Domains.TypedErrs;
 
-// 只測 ITypedErrExtn.AsOrToTypedErr。
+[Doc($$"""
+本文件只測 `{{nameof(ITypedErrExtn.AsOrToTypedErr)}}` 這一個被測函數，且只有聲明；
+實現見 `TestAsOrToTypedErr.Impl.cs`。
+""")]
 public partial class TestITypedErrExtn{
-	public void RegisterAsOrToTypedErr(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestITypedErrExtn),
-			[typeof(ITypedErrExtn)],
-			[nameof(ITypedErrExtn.AsOrToTypedErr)],
-			"AsOrToTypedErr:"
-		);
-		var R = register.Register;
-		var T = Assert.IsTrue;
+	[Doc("""
+	把本分片的用例掛到測試類的節點上。
+	""")]
+	public partial void RegisterAsOrToTypedErr();
 
-		R("已是實現類則原樣返回", async (o)=>{
-			ITypedErr Z = TypedErr.Mk(ErrNode.Mk(null, ["A"]));
-			// 同一個引用, 不再造一個
-			T(ReferenceEquals(Z.AsOrToTypedErr(), Z));
-			return NIL;
-		});
+	[Doc("""
+	已是實現類則原樣返回同一個引用。
+	""")]
+	public partial Task<nil> AsOrToTypedErr_已是實現類則原樣返回(obj? O);
 
-		R("別的實現之各欄位被照搬", async (o)=>{
-			var K = ErrNode.Mk(null, ["A"]);
-			var Stub = new StubTypedErr{
-				Type = K
-				,Args = new List<obj?>{"p"}
-				,DebugArgs = new List<obj?>{"d"}
-				,Errors = new List<obj?>{"e"}
-			};
-			var E = ((ITypedErr)Stub).AsOrToTypedErr();
-			T(!ReferenceEquals(E, Stub));
-			T(ReferenceEquals(E.Type, K));
-			T(ReferenceEquals(E.Args, Stub.Args));
-			T(ReferenceEquals(E.DebugArgs, Stub.DebugArgs));
-			T(ReferenceEquals(E.Errors, Stub.Errors));
-			return NIL;
-		});
-	}
+	[Doc("""
+	別的實現之各欄位被照搬。
+	""")]
+	public partial Task<nil> AsOrToTypedErr_別的實現之各欄位被照搬(obj? O);
 }

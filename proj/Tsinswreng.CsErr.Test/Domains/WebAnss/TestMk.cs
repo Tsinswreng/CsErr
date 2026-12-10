@@ -4,36 +4,23 @@ using Tsinswreng.CsTreeTest;
 
 namespace CsErr.Test.Domains.WebAnss;
 
-// 只測 WebAns.Mk。
+[Doc($$"""
+本文件只測 `{{nameof(WebAns.Mk)}}` 這一個被測函數，且只有聲明；
+實現見 `TestMk.Impl.cs`。
+""")]
 public partial class TestWebAns{
-	public void RegisterMk(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestWebAns),
-			[typeof(WebAns)],
-			[nameof(WebAns.Mk)],
-			"Mk:"
-		);
-		var R = register.Register;
-		var T = Assert.IsTrue;
+	[Doc("""
+	把本分片的用例掛到測試類的節點上。
+	""")]
+	public partial void RegisterMk();
 
-		R("設定資料", async (o)=>{
-			var A = WebAns.Mk("資料");
-			T((str?)A.Data == "資料");
-			T(A.Errors is null);
-			return NIL;
-		});
+	[Doc("""
+	設定資料。
+	""")]
+	public partial Task<nil> WebAnsMk_設定資料(obj? O);
 
-		R("設定錯誤列表", async (o)=>{
-			var Errs = new List<ITypedErrView>{
-				new TypedErrView{Key = "A"}
-				,new TypedErrView{Key = "B"}
-			};
-			var A = WebAns.Mk(null, Errs);
-			T(A.Data is null);
-			T(A.Errors is not null);
-			T(A.Errors!.Count == 2);
-			T(A.Errors[0].Key == "A");
-			return NIL;
-		});
-	}
+	[Doc("""
+	設定錯誤列表。
+	""")]
+	public partial Task<nil> WebAnsMk_設定錯誤列表(obj? O);
 }
