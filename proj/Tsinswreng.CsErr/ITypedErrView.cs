@@ -27,9 +27,20 @@ public interface ITypedErrView:IErr{
 	")]
 	public str? PathSep{get;}
 	
-	[Doc($@"Arguments for error message template")]
+	[Doc($@"Arguments for error message template.
+	
+	元素選obj更靈活,
+	在途中捕獲TypedErr旹亦可讀其Args。
+	參數填入文案模板旹只需在末步驟轉str即可。
+	")]
 	public IList<obj?>? Args { get; }
-	[Doc($@"Set of string tags for categorization")]
+	[Doc($@"Set of string tags for categorization.
+	
+	保持元素類型潙str洏非obj,
+	因會用于比較。
+	若用obj, 則爲按地址比較,
+	序列化後則無法比
+	")]
 	public ISet<str>? Tags{get;}
 	
 	[Doc($@"
