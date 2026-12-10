@@ -19,6 +19,8 @@
 		<!-- 被測的兩個庫 -->
 		<ProjectReference Include="../Tsinswreng.CsErr/Tsinswreng.CsErr.csproj" />
 		<ProjectReference Include="../Tsinswreng.CsErr.Results/Tsinswreng.CsErr.Results.csproj" />
+		<!-- 序列化測試: 用本倉統一的 JSON 門面, 不直接用 System.Text.Json 靜態類。 -->
+		<ProjectReference Include="../../../CsJson/proj/Tsinswreng.CsJson/Tsinswreng.CsJson.csproj" />
 	</ItemGroup>
 
 </Project>

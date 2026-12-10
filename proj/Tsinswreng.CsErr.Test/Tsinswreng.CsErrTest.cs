@@ -2,6 +2,7 @@ using CsErr.Test.Domains.Answers;
 using CsErr.Test.Domains.ErrNodes;
 using CsErr.Test.Domains.Errors;
 using CsErr.Test.Domains.ErrViews;
+using CsErr.Test.Domains.Serialization;
 using CsErr.Test.Domains.TypedErrViews;
 using CsErr.Test.Domains.TypedErrs;
 using CsErr.Test.Domains.WebAnss;
@@ -60,5 +61,7 @@ public class CsErrTester : Tester{
 		this.AddTester<TestIAnswerExtn>();
 		this.AddTester<TestWebAns>();
 		this.AddTester<TestWebAnsExtn>();
+		// 過線契約
+		this.AddTester<TestErrJson>();
 	}
 }
